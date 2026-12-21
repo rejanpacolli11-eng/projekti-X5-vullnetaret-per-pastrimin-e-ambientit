@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ECOCITY - platformë demonstrimi për organizimin e aktiviteteve ekologjike dhe vullnetarëve.">
+  <meta name="author" content="ECOCITY - projekt shkollor">
+  <title>ECOCITY | Platforma ekologjike</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#ballina" aria-label="ECOCITY - Ballina">ECO<span>CITY</span><small>QYTET MË I PASTËR</small></a>
+  <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">☰ <span class="sr-only">Hap menynë</span></button>
+  <nav id="mainNav" aria-label="Navigimi kryesor">
+    <a href="#ballina">Ballina</a><a href="#rreth">Rreth nesh</a><a href="#aktivitetet">Aktivitetet</a><a href="#vullnetaret">Vullnetarët</a>
+  </nav>
+</header>
+<main>
+  <section class="hero" id="ballina">
+    <div class="hero-content">
+      <p class="eyebrow">MË SHUMË GJELBËRIM · MË PAK MBETURINA</p>
+      <h1>Një qytet më i pastër fillon me <span>ne.</span></h1>
+      <p>ECOCITY është një aplikacion demonstrues për organizimin e aktiviteteve ekologjike dhe regjistrimin e vullnetarëve.</p>
+      <a class="button button-light" href="#vullnetaret">Regjistro vullnetar</a>
+    </div>
+    <div class="hero-mark" aria-hidden="true">♻</div>
+  </section>
+
+  <section class="intro section" id="rreth">
+    <div><p class="eyebrow">MISIONI YNË</p><h2>Veprime të vogla, ndikim i madh.</h2></div>
+    <p class="intro-copy">Platforma ndihmon në organizimin e iniciativave për pastrimin e hapësirave publike, mbjelljen e pemëve dhe edukimin për riciklimin. Të dhënat e këtij demonstrimi ruhen lokalisht në shfletues.</p>
+  </section>
+
+  <section class="section activity-section" id="aktivitetet">
+    <div class="section-heading"><div><p class="eyebrow">NISMAT TONA</p><h2>Aktivitetet ekologjike</h2></div><p>Shembuj aktivitetesh fiktive për projektin shkollor.</p></div>
+    <div class="activity-grid">
+      <article class="activity-card"><span class="activity-icon">🌳</span><h3>Mbjellja e pemëve</h3><p>Rritja e hapësirave të gjelbra në lagje dhe parqe.</p></article>
+      <article class="activity-card"><span class="activity-icon">🧹</span><h3>Pastrimi i qytetit</h3><p>Aksione komunitare për hapësira publike më të pastra.</p></article>
+      <article class="activity-card"><span class="activity-icon">♻️</span><h3>Riciklimi</h3><p>Informimi i qytetarëve për ndarjen e mbeturinave.</p></article>
+    </div>
+  </section>
+
+  <section class="section dashboard" id="vullnetaret">
+    <div class="section-heading"><div><p class="eyebrow">PANELI I MENAXHIMIT</p><h2>Regjistrimet e vullnetarëve</h2></div><p>Shto, kërko, filtro, ndrysho ose fshi regjistrime.</p></div>
+    <div class="stats" aria-live="polite">
+      <article class="stat"><span>Gjithsej vullnetarë</span><strong id="totalStat">0</strong></article>
+      <article class="stat"><span>Aktivë</span><strong id="activeStat">0</strong></article>
+      <article class="stat"><span>Aktivitete të ndryshme</span><strong id="activityStat">0</strong></article>
+    </div>
+
+    <div class="management-grid">
+      <form class="form-panel" id="volunteerForm" novalidate>
+        <h3 id="formTitle">Regjistro vullnetar të ri</h3>
+        <input type="hidden" id="recordId">
+        <label for="fullName">Emri dhe mbiemri</label>
+        <input id="fullName" name="fullName" type="text" maxlength="60" placeholder="p.sh. Arben Krasniqi" required>
+        <label for="email">Email demonstrues</label>
+        <input id="email" name="email" type="email" maxlength="100" placeholder="arben@example.test" required>
+        <label for="activity">Aktiviteti</label>
+        <select id="activity" name="activity" required>
+          <option value="">Zgjedh aktivitetin</option>
+          <option value="Pastrimi i qytetit">Pastrimi i qytetit</option>
+          <option value="Mbjellja e pemëve">Mbjellja e pemëve</option>
+          <option value="Riciklimi">Riciklimi</option>
+        </select>
+        <label for="status">Statusi</label>
+        <select id="status" name="status">
+          <option value="Aktiv">Aktiv</option><option value="Në pritje">Në pritje</option>
+        </select>
+        <div class="form-actions"><button class="button" type="submit" id="submitButton">Ruaj regjistrimin</button><button class="button button-muted" type="button" id="cancelEdit" hidden>Anulo</button></div>
+        <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="table-panel">
+        <div class="toolbar">
+          <label class="sr-only" for="searchInput">Kërko vullnetar</label>
+          <input id="searchInput" type="search" placeholder="Kërko sipas emrit ose email-it...">
+          <label class="sr-only" for="filterStatus">Filtro sipas statusit</label>
+          <select id="filterStatus"><option value="Të gjithë">Të gjithë statuset</option><option value="Aktiv">Aktiv</option><option value="Në pritje">Në pritje</option></select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Vullnetari</th><th>Aktiviteti</th><th>Statusi</th><th>Veprimet</th></tr></thead>
+            <tbody id="volunteerRows"></tbody>
+          </table>
+        </div>
+        <p class="empty-state" id="emptyState" hidden>Nuk u gjet asnjë regjistrim. Provo kërkim tjetër ose shto vullnetar.</p>
+      </div>
+    </div>
+    <p class="notice"><strong>Shënim:</strong> Përdor vetëm të dhëna fiktive. Ky version është demonstrim frontend; nuk dërgon email dhe nuk ka server apo bazë të dhënash të lidhur.</p>
+  </section>
+</main>
+<footer><div class="footer-inner"><a class="brand footer-brand" href="#ballina">ECO<span>CITY</span></a><p>Projekt shkollor demonstrues · X-5 · 2026</p><p>Ndërtojmë vetëdije për një mjedis më të mirë.</p></div></footer>
+</body>
+</html>
